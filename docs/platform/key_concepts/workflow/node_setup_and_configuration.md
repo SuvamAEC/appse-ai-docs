@@ -37,7 +37,7 @@ Configure the selected action by setting necessary parameters and options.
 <img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\configure-screen.jpeg" alt="appse ai configure screen" width="700"/>
 
 ### 3b. Settings
-The **Settings** tab controls how the node behaves when it runs. These settings apply only to this node. This section covers **Always output data**,**On error**.
+The **Settings** tab controls how the node behaves when it runs. These settings apply only to this node. This section covers **Always output data** and **On error**.
 
 <img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\settings-on-error-options.png" alt="appse ai On error dropdown options" width="700"/>
 
