@@ -37,9 +37,15 @@ Configure the selected action by setting necessary parameters and options.
 <img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\configure-screen.jpeg" alt="appse ai configure screen" width="700"/>
 
 ### 3b. Settings
-The **Settings** tab controls how the node behaves when it runs. These settings apply only to this node.
+The **Settings** tab controls how the node behaves when it runs. These settings apply only to this node. This section covers **Always output data**,**On error**.
 
 <img src="\img\platform\key-concepts\workflow\node-setup-and-configuration\settings-on-error-options.png" alt="appse ai On error dropdown options" width="700"/>
+
+#### Always output data
+**Always output data** returns one output record for every input record, even when an input record gets an empty response.
+
+- **Off** (default): input records with an empty response produce no output. If every response is empty, the node shows **0 records**.
+- **On**: each empty response appears as an empty object (`{}`) in its place, so output records stay in the same order as input records. For example, if 5 records go in and only 3 get a response, the node shows **5 records**, and the other 2 are `{}`.
 
 #### On error
 **On error** decides what happens when the node fails. Choose one of two options:
@@ -50,7 +56,7 @@ The **Settings** tab controls how the node behaves when it runs. These settings 
 | **Continue (using error output)** | The run always continues to the next node, even if every record fails. | All records: successful records with their normal output, and failed records with their error message. |
 
 :::info Partial failures with Stop workflow
-**Stop workflow** stops the branch only when all records fail. If even one record succeeds, the run carries on to the next node.
+**Stop workflow** stops the branch only when all records fail. If even one record succeeds, the run carries on to the next node with the successful records. The failed records do not go to the next node, but they are not lost: they are shown with their error messages in the run's [Execution History](/platform/key-concepts/execution-history).
 :::
 
 **When to use each option:**
